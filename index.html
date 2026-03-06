@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Months - Journey of Us 🐝</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:italic,wght@400;600&family=Quicksand:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            background: #0d1117; /* Gelap elegan */
+            color: #b1b9c5;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: 2.5s ease;
+        }
+
+        .start-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 0.5px solid #ffffff33;
+            color: #fff;
+            cursor: pointer;
+            letter-spacing: 5px;
+            font-size: 0.65rem;
+            transition: 0.5s;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 500px;
+            margin: 100px 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.6rem;
+            margin-bottom: 50px;
+            opacity: 0;
+            filter: blur(10px);
+            transition: 3.5s;
+        }
+
+        p {
+            line-height: 2.2;
+            font-size: 0.95rem;
+            margin-bottom: 45px;
+            text-align: center;
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(15px);
+            transition: 3s all ease;
+        }
+
+        .highlight { color: #f2e9e4; font-weight: 500; border-bottom: 1px solid #4a4e69; }
+
+        .visible { 
+            opacity: 1 !important; 
+            filter: blur(0px) !important; 
+            transform: translateY(0) !important; 
+        }
+
+        footer {
+            margin-top: 80px;
+            font-size: 0.7rem;
+            color: #495057;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: 5s;
+        }
+
+        /* Floating Bee Animation */
+        .bee {
+            position: fixed;
+            font-size: 0.9rem;
+            opacity: 0.2;
+            animation: drift 25s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(-10vw, 10vh) rotate(0deg); }
+            50% { transform: translate(110vw, 60vh) rotate(180deg); }
+            100% { transform: translate(-10vw, 90vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button class="start-btn" onclick="mulai()">UNTUK BEE 🐝</button>
+    </div>
+
+    <audio id="lagu" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bee">🐝</div>
+
+    <div class="container">
+        <h1 id="t1">A Letter to My Bee.</h1>
+
+        <p id="t2">
+            Selamat <span class="highlight">10 bulan</span> ya, Bee. <br>
+            Gak kerasa, sebulan ini kita sudah mulai belajar gimana rasanya dipisahin jarak. Kamu yang lagi berjuang keras di LPK, dan aku yang lagi fokus nyelesein kuliahku.
+        </p>
+
+        <p id="t3">
+            Tahun depan bakal jadi babak baru yang lebih menantang buat kita. Kamu bakal terbang ke <span class="highlight">Jepang</span>, dan aku bakal nyusul buat merantau ke <span class="highlight">Australia</span> setelah lulus nanti.
+        </p>
+
+        <p id="t4">
+            Jujur, kadang aku sedih bayangin kita bakal ada di dua benua yang berbeda. Satu di utara, satu di selatan. Jarak yang mungkin bakal bikin rindu kita jadi berkali-kali lipat lebih berat dari sekarang.
+        </p>
+
+        <p id="t5">
+            Tapi aku percaya, Bee...<br>
+            Tujuan kita sama. Kita lagi sama-sama nabung lelah buat masa depan yang lebih baik. Kuliahku dan LPK-mu sekarang adalah tangga yang harus kita lewati bareng-bareng.
+        </p>
+
+        <p id="t6">
+            Maafin aku kalau kadang belum bisa ada di samping kamu pas kamu lagi capek latihan. Makasih ya udah mau bertahan sampai detik ini.
+        </p>
+
+        <p id="t7">
+            Terus semangat ya, Bee. Aku di sini bakal terus dukung kamu, sampai nanti kita ketemu lagi di titik sukses kita masing-masing.
+        </p>
+
+        <footer id="t8">
+            Happy 10th Monthversary.<br>
+            I'll see you when the time is right.
+        </footer>
+    </div>
+
+    <script>
+        function mulai() {
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                const audio = document.getElementById('lagu');
+                audio.volume = 0.5; // Set volume 50% biar lebih soft
+                audio.play();
+                tampilkanTeks();
+            }, 2000);
+        }
+
+        function tampilkanTeks() {
+            const ids = ['t1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'];
+            ids.forEach((id, i) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('visible');
+                }, i * 5000); // Jeda 5 detik per paragraf biar bener-bener diresapi
+            });
+        }
+    </script>
+</body>
+</html>
